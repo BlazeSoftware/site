@@ -29,7 +29,7 @@ export class SiteNav {
     const autocomplete = (window as any).autocomplete;
 
     if (algoliasearch && autocomplete) {
-      const searchClient = algoliasearch('YourAppID', 'YourSearchOnlyAPIKey');
+      const searchClient = algoliasearch('5S7F21RZ3A', '443b9b4aa50edf5da4b3c6e4a8e4e7fa');
       autocomplete({
         container: this.autocompleteContainerRef,
         placeholder: 'Search docs…',
