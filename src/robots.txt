@@ -1,2 +1,3 @@
 User-agent: *
 Disallow:
+# Algolia-Crawler-Verif: 3DC4B31979ADB318
