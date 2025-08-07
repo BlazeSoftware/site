@@ -8,6 +8,7 @@ import { Route } from '../routes/types';
 })
 export class SiteNav {
   drawerRef: any;
+  autocompleteContainerRef!: HTMLElement;
 
   @State()
   isOpen: boolean;
@@ -20,6 +21,39 @@ export class SiteNav {
   @Method()
   async close() {
     this.drawerRef.close();
+  }
+
+  componentDidLoad() {
+    // Algolia Autocomplete 초기화
+    const algoliasearch = (window as any).algoliasearch;
+    const autocomplete = (window as any).autocomplete;
+
+    if (algoliasearch && autocomplete) {
+      const searchClient = algoliasearch('5S7F21RZ3A', '443b9b4aa50edf5da4b3c6e4a8e4e7fa');
+      autocomplete({
+        container: this.autocompleteContainerRef,
+        placeholder: 'Search docs…',
+        openOnFocus: true,
+        getSources({ query }) {
+          return [
+            {
+              sourceId: 'docs',
+              getItems() {
+                return searchClient
+                  .initIndex('YourIndexName')
+                  .search(query)
+                  .then(({ hits }) => hits);
+              },
+              templates: {
+                item({ item }: any) {
+                  return `<div class="aa-Item"><a href="${item.url}">${item.title}</a></div>`;
+                },
+              },
+            },
+          ];
+        },
+      });
+    }
   }
 
   navSection({ title, description, routes }: { title: string; description: string; routes: Array<Route> }) {
@@ -56,6 +90,10 @@ export class SiteNav {
               <h2 class="c-heading u-xlarge">
                 <site-name />
               </h2>
+
+              {/* 🔍 검색창 위치 */}
+              <div ref={el => (this.autocompleteContainerRef = el)} class="u-letter-box u-letter-box-small"></div>
+
             </blaze-card-header>
             <blaze-card-body>
               <nav aria-label="Navigation panel open">
